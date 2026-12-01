@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio pribadi Haikal - Siswa SMK TKJ">
+<title>HAIKAL | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --white: #ffffff;
+    --gray: #aaaaaa;
+    --dark: #050505;
+}
+
+/* BACKGROUND MENGIKUTI FOTO PROFIL */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #050505;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("foto.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(35px) brightness(0.22) grayscale(100%);
+    transform: scale(1.12);
+    z-index: -2;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.82),
+        rgba(20,20,20,0.72),
+        rgba(0,0,0,0.90)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #999;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+    text-shadow: 0 0 12px white;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    font-size: 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* SECTION */
+section {
+    padding: 110px 8%;
+    scroll-margin-top: 70px;
+    position: relative;
+}
+
+.section-title {
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 45px;
+    font-weight: 700;
+}
+
+.section-title span {
+    color: #aaa;
+}
+
+/* HOME */
+.home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    padding-top: 130px;
+}
+
+.profile-wrapper {
+    width: 255px;
+    height: 255px;
+    padding: 7px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        white,
+        #555,
+        white,
+        #888
+    );
+    box-shadow:
+        0 0 20px rgba(255,255,255,0.5),
+        0 0 45px rgba(255,255,255,0.2);
+    animation: glow 3s infinite alternate,
+               float 4s ease-in-out infinite;
+    margin-bottom: 30px;
+}
+
+.foto-profil {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid #080808;
+    transition: 0.5s;
+}
+
+.foto-profil:hover {
+    transform: scale(1.05);
+}
+
+.home h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.home h1 span {
+    color: #aaa;
+}
+
+.home p {
+    max-width: 600px;
+    color: #ccc;
+    margin: 15px auto 25px;
+    line-height: 1.8;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    color: black;
+    background: white;
+    border: 1px solid white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    color: white;
+    background: transparent;
+    box-shadow: 0 0 25px rgba(255,255,255,0.35);
+    transform: translateY(-5px);
+}
+
+/* ABOUT */
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    line-height: 2;
+    color: #ddd;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 25px;
+}
+
+.card {
+    padding: 30px 20px;
+    text-align: center;
+    background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.15);
+    border-color: white;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #bbb;
+    font-size: 13px;
+}
+
+/* PROJECT */
+.project-card {
+    overflow: hidden;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.15);
+}
+
+.project-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+/* CONTACT */
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+}
+
+.contact-box p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    background: rgba(0,0,0,0.5);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ANIMASI */
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px white;
+    }
+    to {
+        box-shadow:
+            0 0 30px white,
+            0 0 50px rgba(255,255,255,0.35);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        background: rgba(0,0,0,0.95);
+        border-bottom: 1px solid #333;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    section {
+        padding: 90px 6%;
+    }
+
+    .profile-wrapper {
+        width: 190px;
+        height: 190px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    body::before {
+        background-position: center top;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar">
+
+    <div class="logo">HAIKAL<span>.</span></div>
+
+    <button class="menu-btn"
+            id="menuBtn"
+            aria-label="Buka menu"
+            aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#hobi">Hobi</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+    <div class="profile-wrapper">
+        <img src="https://cdn.phototourl.com/member/2026-11-01-e8ec31de-693d-4024-8b1e-6e0ef6256633.jpg"
+             alt="Foto profil Haikal"
+             class="foto-profil">
+    </div>
+
+    <h1>HELLO, I'M <span>HAIKAL</span></h1>
+
+    <p>
+        Siswa SMK jurusan Teknik Komputer dan Jaringan.
+        Tertarik dengan teknologi, jaringan komputer,
+        dan pengembangan dunia digital.
+    </p>
+
+    <a href="#profil" class="btn">Explore More</a>
+
+</section>
+
+<!-- PROFIL -->
+<section id="profil" class="reveal">
+
+    <h2 class="section-title">
+        Tentang <span>Saya</span>
+    </h2>
+
+    <div class="about-content">
+        Halo! Saya Haikal Budiono Widodo, seorang siswa SMK Panca Bhakti Rakit jurusan
+        Teknik Komputer dan Jaringan (TKJ).
+
+        Saya memiliki ketertarikan pada dunia teknologi,
+        khususnya jaringan komputer dan fiber optik.
+
+        Saya senang mempelajari hal baru, mengembangkan
+        kemampuan, dan mencoba berbagai proyek teknologi.
+    </div>
+
+</section>
+
+<!-- SKILL -->
+<section id="skill" class="reveal">
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Topologi jaringan</h3>
+            <p>Membuat struktur topologi jaringan.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Drawing</h3>
+            <p>Menggambar dan mewarnai.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏸</div>
+            <h3>Badminton</h3>
+            <p>Bermain bulu tangkis.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Networking</h3>
+            <p>Dasar jaringan komputer.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔌</div>
+            <h3>Fiber Optik</h3>
+            <p>Mempelajari jaringan fiber optik.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📄</div>
+            <h3>Microsoft Office</h3>
+            <p>Mengolah dokumen dan presentasi.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOBI -->
+<section id="hobi" class="reveal">
+
+    <h2 class="section-title">
+        My <span>Hobbies</span>
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Technology</h3>
+            <p>Belajar teknologi baru.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>Gaming</h3>
+            <p>Bermain game di waktu luang.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎵</div>
+            <h3>Listening Music</h3>
+            <p>Mendengarkan musik.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Learning</h3>
+            <p>Mempelajari hal baru.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project" class="reveal">
+
+    <h2 class="section-title">
+        My <span>Projects</span>
+    </h2>
+
+    <div class="grid">
+
+        <div class="project-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-29-c305c442-41c8-4b04-ac00-caa9774fab60.jpg"
+                 alt="Proyek jaringan komputer"
+                 loading="lazy">
+
+            <div class="project-info">
+                <h3>Topologi Jaringan</h3>
+                <p>
+                    Dokumentasi pembelajaran tentang merancang topologi jaringan dan praktik
+                    jaringan komputer.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-29-c111703d-521c-4c05-b1ec-69bb047500fc.jpg"
+                 alt="Proyek fiber optik"
+                 loading="lazy">
+
+            <div class="project-info">
+                <h3>Fiber Optik</h3>
+                <p>
+                    Pembelajaran mengenai perangkat,
+                    kabel, dan teknologi fiber optik.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="reveal">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <div class="contact-box">
+
+        <p>
+            Terima kasih sudah mengunjungi website
+            portofolio saya. Silakan hubungi saya
+            melalui email.
+        </p>
+
+        <a href="mailto:hbwder@gmail.com" class="btn">
+            Hubungi Saya
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Haikal Portfolio. All Rights Reserved.
+</footer>
+
+<script>
+// MENU HP
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+// TUTUP MENU SETELAH DIKLIK
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// ANIMASI SCROLL
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
